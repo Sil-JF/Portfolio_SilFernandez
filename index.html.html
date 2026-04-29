@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Silvia Juarez Fernandez — Content Project Manager & Editorial Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111;
+    --ink-soft:#3a3a3a;
+    --muted:#6b6b6b;
+    --line:#e6e6e6;
+    --paper:#ffffff;
+    --accent:#C84B31;
+    --accent-soft:#f6e7e2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:color .15s ease,border-color .15s ease}
+  a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:96px 32px 120px}
+  .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:64px}
+  .top .lang{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .top .lang a{margin-left:14px;border:none;color:var(--muted)}
+  .top .lang a.active{color:var(--accent)}
+
+  /* Hero */
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(48px,7vw,84px);line-height:.98;letter-spacing:-.01em;margin:0 0 18px}
+  .hero h1 .accent{color:var(--accent);font-style:italic}
+  .hero .role{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:0 0 24px}
+  .hero .lede{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.45;color:var(--ink-soft);max-width:600px;margin:0 0 40px;font-weight:400}
+  .hero .lede em{color:var(--accent);font-style:italic}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .hero .meta a{font-size:13px;color:var(--ink);border-bottom-color:var(--line)}
+
+  /* Section */
+  section{margin-top:96px;padding-top:48px;border-top:1px solid var(--line)}
+  .num{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--accent);font-size:18px;letter-spacing:.06em;display:block;margin-bottom:8px}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1.1;margin:0 0 28px;letter-spacing:-.005em}
+  h3{font-family:'Inter',sans-serif;font-weight:600;font-size:18px;letter-spacing:.01em;margin:0 0 6px}
+  h4{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:22px;color:var(--ink);margin:0 0 14px}
+  p{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+  p strong{color:var(--ink);font-weight:600}
+
+  /* Specialties grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:8px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .grid .item{padding-top:14px;border-top:1px solid var(--line)}
+  .grid .item .tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+
+  /* Work piece */
+  .piece{padding:32px 0;border-bottom:1px solid var(--line)}
+  .piece:last-child{border-bottom:none}
+  .piece .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+  .piece .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .piece .outlet{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .piece h3{font-size:22px;line-height:1.25;margin:0 0 10px;font-weight:600}
+  .excerpt{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink-soft);border-left:2px solid var(--accent);padding:6px 0 6px 18px;margin:14px 0 18px;font-style:italic}
+  .pill{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:var(--accent-soft);padding:4px 10px;margin-right:6px;margin-bottom:6px}
+  .actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;font-size:13px}
+  .actions a{letter-spacing:.04em}
+
+  /* Headlines list */
+  ul.headlines{list-style:none;padding:0;margin:0}
+  ul.headlines li{padding:14px 0;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:var(--ink);line-height:1.35}
+  ul.headlines li:last-child{border-bottom:none}
+  ul.headlines li .ctx{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* Press */
+  .press{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:8px}
+  .press span{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--ink);padding-right:14px;border-right:1px solid var(--line);line-height:1}
+  .press span:last-child{border-right:none}
+
+  /* Quote / pull */
+  .pull{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1.25;color:var(--ink);margin:32px 0;padding:0;font-weight:500}
+  .pull::before{content:'\201C';color:var(--accent);font-size:60px;line-height:0;vertical-align:-.35em;margin-right:6px}
+  .pull::after{content:'\201D';color:var(--accent);font-size:60px;line-height:0;vertical-align:-.55em;margin-left:2px}
+
+  /* Footer */
+  footer{margin-top:120px;padding-top:32px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+  footer a{font-size:13px;color:var(--ink)}
+
+  /* Print */
+  @media print{
+    body{font-size:11pt}
+    .wrap{padding:24px;max-width:none}
+    section{margin-top:36px;padding-top:20px;page-break-inside:avoid}
+    .piece{page-break-inside:avoid}
+    a{color:var(--ink);border:none}
+    .top .lang{display:none}
+    h2{font-size:24pt}
+    .hero h1{font-size:42pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="role-tag" style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent);font-size:18px">Silvia Juarez Fernandez · Portfolio</span>
+    <span class="lang"><a class="active" href="#">EN</a><a href="portfolio_es.html">ES</a></span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>Words that earn <span class="accent">attention</span>, not just clicks.</h1>
+    <p class="role">Content Project Manager · Editorial Strategist · Bilingual EN / ES</p>
+    <p class="lede">I lead content operations and write long- and short-form editorial pieces for technology, health, and culture brands &mdash; the kind of writing that stands up next to journalism and <em>still</em> moves a business forward.</p>
+    <div class="meta">
+      <span>Based in Ares, A Coruna · Spain (Remote)</span>
+      <span>Spanish (native) · English (C1)</span>
+      <a href="mailto:silviajuarez.cs@gmail.com">silviajuarez.cs@gmail.com</a>
+      <a href="https://linkedin.com/in/siljuarezfernandez">linkedin.com/in/siljuarezfernandez</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section>
+    <span class="num">01 — About</span>
+    <h2>Ten years of building content operations, in two languages, for very different rooms.</h2>
+    <p>I trained as a journalist (UCSE, 2012) and started inside local government press teams in Argentina, where I learned the discipline of writing fast, defending every claim, and never burying the lede. From there I founded my first communications department from scratch &mdash; pitched a visibility strategy to senior leadership, got the role created, and onboarded nine sub-department heads into a unified workflow.</p>
+    <p>Since then I&rsquo;ve led content and communications across three sectors. At <em>Canal Abierto</em>, an independent Argentine outlet, I worked five years as a journalist and content strategist: I designed the multi-platform strategy that took the brand from a single-channel site to a digital ecosystem (10K Instagram, 9K YouTube, 30K Facebook) and produced long-form journalism on environmental policy, food sovereignty, and labor. At <strong>Fesprosa</strong>, one of Argentina&rsquo;s largest health unions, I served as Press Director through the entire COVID-19 pandemic &mdash; building a fully remote, multi-province editorial pipeline that turned the union into a primary press source on public health.</p>
+    <p>Today I&rsquo;m the <strong>Content Project Manager</strong> for <em>Media Feed</em> (via Milan Lab Agency), where I run end-to-end production for U.S. lifestyle publications &mdash; selected articles have surpassed <strong>1M+ views within hours of publication</strong>. In parallel, I take on freelance B2B and B2C projects in aviation, healthcare, and marketing, plus social-media and email-marketing engagements that have driven 5K&ndash;10K follower communities and a 30 % sales lift for a sustainable accessories brand.</p>
+    <p>I&rsquo;m currently looking for a full-time content role &mdash; ideally inside a B2B or tech company building a category, where the storytelling has to be smart enough to land with engineers <em>and</em> commercial leaders.</p>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section>
+    <span class="num">02 — What I do</span>
+    <h2>Editorial-grade content, built around your category position.</h2>
+    <div class="grid">
+      <div class="item">
+        <span class="tag">Project management</span>
+        <h3>End-to-end content operations</h3>
+        <p>Editorial calendars, briefs, workflows, CMS publishing, post-publication QA, and the daily client reporting that keeps a content engine actually running.</p>
+      </div>
+      <div class="item">
+        <span class="tag">Long-form</span>
+        <h3>Anchor articles & thought-leadership</h3>
+        <p>Pieces that exist to be cited &mdash; product-agnostic essays, narrative case studies, and category-defining explainers built from interviews with internal experts.</p>
+      </div>
+      <div class="item">
+        <span class="tag">Ghostwriting</span>
+        <h3>Bylined content for founders & SMEs</h3>
+        <p>I sit with the expert, get the actual idea out of their head, and put it on the page in their voice &mdash; not a sales deck wearing an essay&rsquo;s clothes.</p>
+      </div>
+      <div class="item">
+        <span class="tag">SEO</span>
+        <h3>Search-led editorial content</h3>
+        <p>Long-form articles, listicles, and pillar pages designed for organic traffic, with on-page SEO baked in &mdash; never tacked on after the fact.</p>
+      </div>
+      <div class="item">
+        <span class="tag">Short-form</span>
+        <h3>Social, newsletter, headlines</h3>
+        <p>LinkedIn posts, newsletter copy, microcopy, and the headline craft that decides whether a long piece ever gets read.</p>
+      </div>
+      <div class="item">
+        <span class="tag">Audience growth</span>
+        <h3>Multi-platform strategy</h3>
+        <p>Cross-channel growth playbooks for owned media: SEO + social + community-building, with measurable audience and revenue outcomes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <p class="pull">If a story can&rsquo;t survive being told to a stranger at a bar, it shouldn&rsquo;t be on the company blog either.</p>
+
+  <!-- SELECTED WORK -->
+  <section>
+    <span class="num">03 — Selected work</span>
+    <h2>Stories I&rsquo;ve written that I&rsquo;d hand to a hiring editor.</h2>
+
+    <!-- New B2B/Tech piece -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">B2B / Tech opinion · Sample piece</span>
+        <span class="outlet">Written for portfolio</span>
+      </div>
+      <h3>The Quiet Layer Powering Modern Decisions: Why Web Data Became Infrastructure</h3>
+      <span class="pill">B2B SaaS</span>
+      <span class="pill">Thought leadership</span>
+      <span class="pill">~600 words</span>
+      <p class="excerpt">For most companies, the most important data they use every day was never theirs. It came from somewhere else &mdash; a competitor&rsquo;s pricing page, a supplier&rsquo;s catalog, a thousand product reviews scattered across the web. And for years, the way teams got that information looked roughly the same: someone copied, pasted, scraped, formatted, and prayed nothing broke. That model is over. The companies winning their categories &mdash; in commerce, finance, real estate, even agriculture &mdash; are the ones that have stopped treating external web data as a project and started treating it like a utility.</p>
+      <p>An opinion piece written specifically as a sample for B2B / data-extraction roles. Demonstrates product-agnostic, "TechCrunch-ready" tech writing built around a clear argument rather than a feature list.</p>
+      <div class="actions"><a href="#sample-1">Read full sample &rarr;</a></div>
+    </div>
+
+    <!-- Interview-style -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Interview-style feature · Sample</span>
+        <span class="outlet">Written for portfolio</span>
+      </div>
+      <h3>Inside the Build: Why &ldquo;Just Scrape It&rdquo; Stopped Being a Strategy</h3>
+      <span class="pill">Interview</span>
+      <span class="pill">Engineering audience</span>
+      <p class="excerpt">He doesn&rsquo;t like the word &ldquo;scraping.&rdquo; He&rsquo;ll let you say it once. After that, he gently corrects you to &ldquo;extraction,&rdquo; because, as he points out, scraping is what people did when they didn&rsquo;t think the data deserved a second draft. We&rsquo;re talking on a call I&rsquo;ve been chasing for three weeks. He&rsquo;s hard to pin down, which is fair: his team supports nine product analytics pipelines that depend on the web behaving consistently &mdash; which it doesn&rsquo;t.</p>
+      <p>Profile-style piece showing the interviewer voice the role calls for. Built to demonstrate I can elicit useful answers from a technical source and turn them into a piece a non-technical reader still wants to finish.</p>
+      <div class="actions"><a href="#sample-2">Read full sample &rarr;</a></div>
+    </div>
+
+    <!-- Iberia -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">B2B · Tech adoption case</span>
+        <span class="outlet">Client work · Spanish</span>
+      </div>
+      <h3>How Iberia Uses Technology to Manage Flight-Compensation Claims</h3>
+      <span class="pill">B2B tech</span>
+      <span class="pill">Long-form</span>
+      <span class="pill">SEO</span>
+      <p class="excerpt">Iberia, Spain&rsquo;s flagship carrier, has cut its average compensation-claim resolution time from 20 days in 2015 to 12 in 2023. The change wasn&rsquo;t a campaign &mdash; it was a stack: real-time flight-tracking systems, a self-service mobile portal, automated eligibility checks, and chatbots layered into Alexa. The piece walks readers through what each tier of the stack actually does, what it has cost the airline, and where the model still breaks.</p>
+      <p>A long-form feature that translates a B2B / enterprise-tech adoption story into something a general business audience can follow &mdash; a useful reference for anyone hiring for category-defining content.</p>
+      <div class="actions"><a href="https://docs.google.com/document/d/10X3syD2UZOS_fps0xaqTwcgUX78_7h_gdSofJxLPFvo/edit">Read in Spanish &rarr;</a></div>
+    </div>
+
+    <!-- Hashimoto -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Health · Long-form ghostwriting</span>
+        <span class="outlet">Client work · Spanish</span>
+      </div>
+      <h3>More Than a Daily Pill: Modern Strategies to Manage Hashimoto&rsquo;s Thyroiditis</h3>
+      <span class="pill">Healthcare</span>
+      <span class="pill">Ghostwriting</span>
+      <p class="excerpt">For decades, Hashimoto&rsquo;s thyroiditis was treated as a one-pill problem &mdash; replace the hormone, recheck the labs, repeat. But many patients with &ldquo;good labs&rdquo; still feel exhausted, foggy, inflamed. The piece reframes Hashimoto&rsquo;s as an autoimmune condition, not just a hormonal one, and walks readers through the lifestyle, gut-health, and clinical levers that complement medication &mdash; without overstating what any of it can do.</p>
+      <p>Editorial-grade ghostwriting for a healthcare client. Demonstrates the ability to handle scientifically sensitive material with care &mdash; helpful for any company writing for technical or regulated audiences.</p>
+      <div class="actions"><a href="https://docs.google.com/document/d/1qAFWrro4Z90XxavXr9TJHvbD9-yISIAVcyaAwWE-oIQ/edit">Read in Spanish &rarr;</a></div>
+    </div>
+
+    <!-- Stem cells -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Science · Translation of complex topic</span>
+        <span class="outlet">Client work · Spanish</span>
+      </div>
+      <h3>Can Stem Cells Regenerate an Atrophied Optic Nerve?</h3>
+      <span class="pill">Regenerative medicine</span>
+      <span class="pill">Long-form</span>
+      <p class="excerpt">For most of recent medical history, optic-nerve damage was filed under &ldquo;irreversible.&rdquo; Recent stem-cell research is starting to shift that framing &mdash; cautiously. The piece tracks the science from preclinical work to early clinical applications, what mesenchymal and neuronal stem cells appear to do, what they don&rsquo;t, and how to read the gap between hype and what&rsquo;s genuinely on offer in specialised clinics today.</p>
+      <p>Built specifically to communicate complex science to a non-technical audience without flattening it. Also a useful demonstration of writing under SEO constraints.</p>
+      <div class="actions"><a href="https://docs.google.com/document/d/15l-zRZoPVLn_oM0TK4JLIZ5Q78GoQ4BdDuIuMvZwMGw/edit">Read in Spanish &rarr;</a></div>
+    </div>
+
+    <!-- The Scroller -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Lifestyle · U.S. audience · English</span>
+        <span class="outlet">thescroller.net</span>
+      </div>
+      <h3>15 High-Paying Jobs from 1975 That No Longer Exist</h3>
+      <span class="pill">Listicle</span>
+      <span class="pill">SEO traffic</span>
+      <span class="pill">Cultural reporting</span>
+      <p class="excerpt">A look at fifteen middle-class American jobs that paid well in the mid-1970s and have since been displaced by automation, deregulation, or simple cultural shift &mdash; from telephone switchboard operators to typewriter repair technicians to airline ticket agents. The piece treats the disappearance of each role as a small economic story rather than a meme.</p>
+      <div class="actions"><a href="https://www.thescroller.net/86912/extinct-middle-class-jobs-1975/">Read on The Scroller &rarr;</a></div>
+    </div>
+
+    <!-- Cancelled TV -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Pop culture · U.S. audience · English</span>
+        <span class="outlet">thescroller.net</span>
+      </div>
+      <h3>15 Cancelled TV Shows That Deserved So Much More</h3>
+      <span class="pill">Listicle</span>
+      <span class="pill">Voice work</span>
+      <p class="excerpt">A defence of fifteen series that got pulled too early &mdash; and the structural reasons (network politics, advertiser cold feet, streaming math) the audience never sees. Tone work, not just summary work.</p>
+      <div class="actions"><a href="https://www.thescroller.net/85781/cancelled-tv-shows-before-their-time/">Read on The Scroller &rarr;</a></div>
+    </div>
+
+    <!-- Glifosato -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Long-form journalism · Spanish</span>
+        <span class="outlet">Canal Abierto</span>
+      </div>
+      <h3>Glifosato, dise&ntilde;ado para matar</h3>
+      <span class="pill">Reporting</span>
+      <span class="pill">Source-driven</span>
+      <p class="excerpt">A long-form journalistic piece on glyphosate, agribusiness lobbying, and the Argentine public-health record &mdash; built from interviews with researchers, affected communities, and policy experts. Written during my five-year run at <em>Canal Abierto</em> as journalist and content strategist.</p>
+      <div class="actions"><a href="https://canalabierto.com.ar/2019/10/25/glifosato-disenado-para-matar/">Read in Spanish &rarr;</a></div>
+    </div>
+
+    <!-- Un mercado mas -->
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Long-form journalism · Spanish</span>
+        <span class="outlet">Canal Abierto</span>
+      </div>
+      <h3>Un mercado m&aacute;s</h3>
+      <span class="pill">Reporting</span>
+      <span class="pill">Labour & food</span>
+      <p class="excerpt">Reportage on food markets, informal labour, and the precariousness behind everyday food infrastructure in Argentina &mdash; one of my last bylines at <em>Canal Abierto</em> before the role wrapped up in mid-2023.</p>
+      <div class="actions"><a href="https://canalabierto.com.ar/2023/05/04/un-mercado-mas/">Read in Spanish &rarr;</a></div>
+    </div>
+
+  </section>
+
+  <!-- CASE STUDIES (operations work, not just bylines) -->
+  <section>
+    <span class="num">04 — Case studies (operations & strategy)</span>
+    <h2>Not every win shows up as a byline.</h2>
+    <p>The work I&rsquo;m most proud of is the kind hiring managers actually need: building the system underneath the content. Three short cases.</p>
+
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Case study · Audience growth</span>
+        <span class="outlet">Canal Abierto · 2018&ndash;2023</span>
+      </div>
+      <h3>From single-channel site to digital ecosystem</h3>
+      <p class="excerpt">Diagnosed flat engagement at an established Argentine digital outlet and proposed a multi-platform content strategy. Launched the Instagram channel, expanded YouTube, and partnered with Google for SEO improvements. Outcome: <strong>10K Instagram followers, 9K YouTube subscribers, 30K Facebook followers.</strong></p>
+      <p>Demonstrates: cross-channel strategy, SEO partnership management, and audience growth ownership over a multi-year horizon.</p>
+    </div>
+
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Case study · Crisis comms</span>
+        <span class="outlet">Fesprosa · 2020&ndash;2023</span>
+      </div>
+      <h3>Press operations for a national health union, fully remote, during COVID-19</h3>
+      <p class="excerpt">Led institutional communications for one of Argentina&rsquo;s largest health unions across multiple provinces, all-remote, throughout the pandemic. Redesigned press-release format and distribution, trained distributed teams on production standards, and built a remote editorial pipeline under lockdown. Outcome: <strong>Fesprosa became a primary national press source on public-health journalism.</strong></p>
+      <p>Demonstrates: ability to build editorial infrastructure under pressure with a distributed team &mdash; the operational core of a real content function.</p>
+    </div>
+
+    <div class="piece">
+      <div class="meta-row">
+        <span class="kicker">Case study · Department from scratch</span>
+        <span class="outlet">Public Services Directorate · 2015&ndash;2018</span>
+      </div>
+      <h3>Founding a communications department</h3>
+      <p class="excerpt">Pitched a visibility strategy to senior leadership at a municipal directorate; the role of Press Director was created specifically for this initiative. Onboarded <strong>9 sub-department heads</strong> into a unified communications workflow, launched the directorate&rsquo;s social media presence, and built media relationships from zero.</p>
+      <p>Demonstrates: zero-to-one content function building &mdash; the same skill any growing B2B team needs from its first content hire.</p>
+    </div>
+  </section>
+
+  <!-- HEADLINES MICRO-PORTFOLIO -->
+  <section>
+    <span class="num">05 — Headlines I&rsquo;ve written or rewritten</span>
+    <h2>The headline is the product. Everything after it is the receipt.</h2>
+    <ul class="headlines">
+      <li>The Quiet Layer Powering Modern Decisions: Why Web Data Became Infrastructure<span class="ctx">B2B SaaS · long-form opener</span></li>
+      <li>Inside the Build: Why &ldquo;Just Scrape It&rdquo; Stopped Being a Strategy<span class="ctx">Interview-style feature</span></li>
+      <li>Your Pricing Page Is Already Public. Your Competitive Strategy Shouldn&rsquo;t Be.<span class="ctx">B2B opinion · LinkedIn opener</span></li>
+      <li>15 High-Paying Jobs from 1975 That No Longer Exist<span class="ctx">Listicle · ranked for organic traffic</span></li>
+      <li>More Than a Daily Pill: Modern Strategies to Manage Hashimoto&rsquo;s<span class="ctx">Healthcare · category reframe</span></li>
+      <li>The Cheapest Insurance in Software Is a Better Brief<span class="ctx">Internal-comms / ops content</span></li>
+      <li>Glifosato, dise&ntilde;ado para matar<span class="ctx">Investigative journalism · ES</span></li>
+      <li>Three Sentences I Keep Stealing From Journalists When I Write for B2B<span class="ctx">Short-form social · LinkedIn</span></li>
+    </ul>
+  </section>
+
+  <!-- WRITING PHILOSOPHY (mini-essay) -->
+  <section id="sample-3">
+    <span class="num">06 — Short-form sample</span>
+    <h2>Three sentences I keep stealing from journalists when I write for B2B.</h2>
+    <p><strong>1. Lead with what changed.</strong> Marketing copy starts with what a company does. Journalism starts with what is different now than yesterday. Most B2B blog posts open with the company; the ones that get read open with the shift.</p>
+    <p><strong>2. Defend every claim with a person.</strong> &ldquo;Companies are struggling with X&rdquo; means nothing. &ldquo;A VP of operations at a 200-person retailer told me she runs three spreadsheets to do one report&rdquo; means everything. Reporting beats positioning, every time.</p>
+    <p><strong>3. End on the cost of doing nothing.</strong> Sales decks end on a CTA. Good journalism ends on a stake &mdash; what is at risk if the reader closes the tab and forgets this. The CTA writes itself once the stake is real.</p>
+  </section>
+
+  <!-- LONG SAMPLE 1 -->
+  <section id="sample-1">
+    <span class="num">07 — Long-form sample</span>
+    <h2>The Quiet Layer Powering Modern Decisions</h2>
+    <h4>Why web data stopped being a project and became infrastructure.</h4>
+    <p>For most companies, the most important data they use every day was never theirs. It came from somewhere else: a competitor&rsquo;s pricing page, a logistics dashboard, a regulatory filing, a supplier&rsquo;s catalog, a thousand product reviews scattered across the web. And for years, the way teams got that information looked roughly the same &mdash; someone copied, pasted, scraped, formatted, and prayed nothing broke.</p>
+    <p>That model is over.</p>
+    <p>What used to be a side workflow run by an enterprising analyst is now strategic infrastructure. The companies winning their categories &mdash; in commerce, finance, real estate, travel, even agriculture &mdash; are the ones that have stopped treating external web data as a project and started treating it like a utility. They expect it to be there. They expect it to be clean. They expect it to scale without anyone in the room having to be a hero.</p>
+    <p>The shift has very little to do with code and almost everything to do with how decisions get made now.</p>
+    <p>Three things changed at once. The web got harder &mdash; sites are dynamic, defended, and rewritten weekly. Decision cycles got shorter &mdash; pricing teams want yesterday&rsquo;s movement, not last quarter&rsquo;s. And the market got punishing &mdash; one wrong feed into a model and a retailer mis-prices a category overnight. Each of those alone is a paper cut. Together they are the reason &ldquo;just scrape it&rdquo; quietly disappeared from serious roadmaps in the last few years.</p>
+    <p>What replaced it is a stack &mdash; not a tool. A team. Or, increasingly, a partner whose job is to absorb the chaos of the open web so the company&rsquo;s own people can spend their time on the part they&rsquo;re actually paid for: deciding what to do with the answer.</p>
+    <p>That&rsquo;s the part nobody pitches well, because it&rsquo;s not a product story. It&rsquo;s an org story. The most interesting question for any data team in 2026 is not &ldquo;how do we get this&rdquo; &mdash; it is &ldquo;what do we get to stop doing once we trust this.&rdquo; That is also, not coincidentally, the question that decides who gets promoted.</p>
+    <p>Web data isn&rsquo;t glamorous. It is, however, the part of the modern decision stack that the people running modern companies stopped being willing to do themselves. Once a category passes that line, it stops being a tool and becomes infrastructure &mdash; and the businesses around it stop pitching speed and start pitching trust.</p>
+    <p>The companies that figure that out keep their headlines. The ones that don&rsquo;t keep their footnotes.</p>
+  </section>
+
+  <!-- LONG SAMPLE 2 -->
+  <section id="sample-2">
+    <span class="num">08 — Interview-style sample</span>
+    <h2>Inside the Build</h2>
+    <h4>An engineering lead on why &ldquo;just scrape it&rdquo; stopped being a strategy.</h4>
+    <p>He doesn&rsquo;t like the word &ldquo;scraping.&rdquo; He&rsquo;ll let you say it once. After that, he gently corrects you to &ldquo;extraction,&rdquo; because, as he points out, scraping is what people did when they didn&rsquo;t think the data deserved a second draft.</p>
+    <p>We&rsquo;re talking on a call I&rsquo;ve been chasing for three weeks. He&rsquo;s hard to pin down, which is fair: his team supports nine product analytics pipelines that depend on the web behaving consistently &mdash; which it doesn&rsquo;t.</p>
+    <p>&ldquo;Most companies underestimate the same two things,&rdquo; he tells me. &ldquo;How fast the web changes. And how expensive it is to be wrong about it.&rdquo;</p>
+    <p>I ask him to give me an example of expensive.</p>
+    <p>&ldquo;Sure. A retailer was repricing on competitor data we were ingesting. A site they cared about quietly switched its product feed structure overnight &mdash; not the URL, not the layout, just one nested attribute. Our parser still ran. The data still flowed. Everything looked green on the dashboard. The numbers were just&hellip; wrong. They got an entire category of products underpriced for six hours before someone caught it. That was a multi-million-euro morning.&rdquo;</p>
+    <p>This is the part of the work that doesn&rsquo;t make it into vendor decks, he says &mdash; the part where green dashboards lie and the only protection is paranoia, plus a lot of tests, plus a culture that treats data quality as a first-class metric instead of an afterthought.</p>
+    <p>I ask him what advice he&rsquo;d give a content writer trying to explain this category to a non-technical buyer. He laughs.</p>
+    <p>&ldquo;Tell them the truth. The product they&rsquo;re evaluating doesn&rsquo;t sell speed. It sells the absence of bad mornings.&rdquo;</p>
+    <p><em>This piece is a portfolio sample. Subject is composite, anonymised, written to demonstrate interview voice and pacing.</em></p>
+  </section>
+
+  <!-- BYLINES / PRESS -->
+  <section>
+    <span class="num">09 — Bylines, clients & employers</span>
+    <h2>Where my work has been published.</h2>
+    <div class="press">
+      <span>The Scroller</span>
+      <span>Media Feed</span>
+      <span>Milan Lab Agency</span>
+      <span>Canal Abierto</span>
+      <span>Fesprosa</span>
+      <span>Swiss Medica (ghostwriting)</span>
+      <span>Skycop (ghostwriting)</span>
+      <span>Start Stem Cells (ghostwriting)</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <span class="num">10 — Get in touch</span>
+    <h2>If you&rsquo;re hiring for content, I&rsquo;d like to read the brief.</h2>
+    <p>I&rsquo;m especially interested in remote, full-time content roles inside B2B and tech companies that are building a category &mdash; the kind of place where the writing has to land with engineers and commercial leaders in the same room.</p>
+    <p>Email is the fastest way to reach me.</p>
+    <div class="meta" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 28px">
+      <a href="mailto:silviajuarez.cs@gmail.com">silviajuarez.cs@gmail.com</a>
+      <a href="https://linkedin.com/in/siljuarezfernandez">linkedin.com/in/siljuarezfernandez</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Silvia Juarez Fernandez &middot; Ares, A Coruna, Spain</span>
+    <span>Designed in black, white, and one stubborn shade of coral.</span>
+  </footer>
+
+</div>
+</body>
+</html>
